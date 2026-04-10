@@ -1,0 +1,28 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=2.4cm,bottom=2.4cm,left=2cm,right=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\title{Dynamic Cloth Simulation by Isogeometric Analysis\\IG3D Course -- Sorbonne University}
+\author{[Student Name]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Introduction}
+This project is inspired by Lu and Zheng's paper \emph{Dynamic cloth simulation by isogeometric analysis}. The main contribution of the paper is to remove the geometry-analysis gap by using the same smooth NURBS basis for both cloth geometry and cloth simulation. Instead of simulating a coarse polygon mesh directly, the cloth surface is represented through control points and smooth basis functions. This gives higher continuity and a more natural treatment of bending.
+
+\section*{Methods}
+To make that idea visible, the project implements a fully code-driven comparison between two cloth models under identical gravity, wind, and contact conditions. The baseline is a traditional mass-spring cloth with structural, shear, and bending springs on an $18 \times 12$ grid, giving $648$ positional degrees of freedom. The paper-inspired model uses a reduced smooth control lattice with $288$ degrees of freedom and samples a dense cloth surface from that smooth basis. The full pipeline is generated from code: simulation, Blender rendering, video assembly, metrics, PDF generation, and presentation generation.
+
+\section*{Results}
+The final animation contains eight scenarios: \texttt{wind\_flag}, \texttt{sphere\_drape}, \texttt{box\_drape}, \texttt{cylinder\_wrap}, \texttt{curtain\_sway}, \texttt{twin\_sphere\_bridge}, \texttt{box\_slide}, and \texttt{double\_cylinder\_channel}. One scenario includes a moving box so the cloth reacts to obstacle motion in addition to gravity and wind. In the strongest scenes, especially the flag and drape cases, the smooth control-point representation reduces visible faceting and produces cleaner folds than the mass-spring baseline. The project also reports normal-angle variance as a simple smoothness metric, and the smooth representation performs better in most of the major showcase scenes.
+
+\section*{Limitations}
+This implementation is intentionally paper-inspired rather than a full reproduction. It does not implement the full nonlinear Kirchhoff-Love shell formulation from the paper, and contact is simplified through analytic penalties and projections. Self-collision is omitted. Some scenarios are mixed quantitatively, which is expected because the project is designed to highlight the paper's central geometric idea rather than reproduce the complete numerical solver.
+
+\section*{Conclusions and Future Work}
+The project succeeds in making one important contribution of the paper visible: using a smooth control-point representation for cloth can produce a cleaner and more continuous surface than a coarse mass-spring mesh under the same loading. Future work would include a more faithful isogeometric shell solver, richer contact handling, self-collision, and more realistic aerodynamic forces. Even in its current form, the project shows why isogeometric analysis is a valuable direction for cloth simulation in graphics and engineering.
+
+\end{document}

@@ -1,0 +1,22 @@
+# OS / Python noise
+.DS_Store
+__pycache__/
+*.pyc
+
+# Build outputs and vendored deps (large binaries)
+/build/
+/.vendor/
+/dist/
+
+# Video files
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.m4v
+*.wmv
+*.flv
+*.ogv
+*.mpeg
+*.mpg
